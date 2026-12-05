@@ -37,3 +37,27 @@ def test_smoke_rollout_and_push() -> None:
     v0 = env.data.qvel[0]
     env.push(np.array([0.3, 0.0]))
     assert abs(env.data.qvel[0] - v0 - 0.3) < 1e-9
+
+
+@requires_model
+def test_step_terrain_mix() -> None:
+    """With step_prob=1 every training episode gets a sharp step (up or down) and a forward
+    command; with step_prob=0 the step stays hidden."""
+    env = DuckEnv(EnvConfig(terrain="rough", step_prob=1.0, step_max=0.02, step_down_prob=0.5))
+    gid = env.model.geom("step").id
+    downs = 0
+    for seed in range(8):
+        env.reset(seed=seed)
+        assert env.step_episode
+        h = 2 * env.model.geom_size[gid][2]
+        assert 0.005 <= h <= 0.02
+        assert env.model.geom_pos[gid][2] > 0
+        assert env.cmd[0] > 0
+        downs += env._spawn_dz > 0
+        # spawned standing on whatever is under the trunk
+        assert abs(env.data.qpos[2] - env.ground_height() - 0.122) < 1e-6
+    assert 0 < downs < 8
+    env = DuckEnv(EnvConfig(terrain="rough", step_prob=0.0))
+    env.reset(seed=0)
+    assert not env.step_episode
+    assert env.model.geom_pos[gid][2] < 0

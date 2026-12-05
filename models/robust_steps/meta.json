@@ -1,0 +1,52 @@
+{
+  "name": "robust_steps",
+  "total_timesteps": 22832588,
+  "wall_clock_min": 182.0,
+  "stages": [
+    {
+      "name": "robust",
+      "robust": true,
+      "envs": 4,
+      "seed": 0,
+      "timesteps": 2988864,
+      "wall_clock_min": 75.0
+    },
+    {
+      "name": "robust2",
+      "robust": true,
+      "envs": 4,
+      "seed": 0,
+      "resumed_from": "runs/robust",
+      "start_timesteps": 2988864,
+      "timesteps": 6568904,
+      "wall_clock_min": 50.0
+    },
+    {
+      "name": "robust3",
+      "robust": true,
+      "envs": 6,
+      "seed": 0,
+      "resumed_from": "runs/robust2",
+      "max_push": 0.6,
+      "rough_max": 0.03,
+      "start_timesteps": 6568904,
+      "timesteps": 16092614,
+      "wall_clock_min": 30.0
+    },
+    {
+      "name": "robust_steps",
+      "robust": true,
+      "envs": 6,
+      "seed": 0,
+      "resumed_from": "runs/robust3",
+      "max_push": 0.6,
+      "rough_max": 0.03,
+      "step_prob": 0.3,
+      "step_max": 0.02,
+      "start_timesteps": 16092614,
+      "timesteps": 22832588,
+      "wall_clock_min": 27.0
+    }
+  ],
+  "note": "experiment, not the released policy: models/robust + a step-terrain fine-tune (see README)"
+}

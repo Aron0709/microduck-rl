@@ -28,6 +28,8 @@ def make_config(
     max_push: float = 0.35,
     rough_max: float = 0.02,
     push_interval: tuple[float, float] = (2.0, 4.0),
+    step_prob: float = 0.0,
+    step_max: float = 0.02,
 ) -> EnvConfig:
     if robust:
         return EnvConfig(
@@ -38,6 +40,8 @@ def make_config(
             max_push=max_push,
             rough_max_height=rough_max,
             push_interval=push_interval,
+            step_prob=step_prob,
+            step_max=step_max,
         )
     return EnvConfig(terrain="flat", randomize=False, pushes=False, obs_noise=False)
 
@@ -49,9 +53,11 @@ def _make_env(
     max_push: float,
     rough_max: float,
     push_interval: tuple[float, float],
+    step_prob: float = 0.0,
+    step_max: float = 0.02,
 ):  # type: ignore[no-untyped-def]
     def _init() -> Monitor:
-        env = DuckEnv(make_config(robust, max_push, rough_max, push_interval))
+        env = DuckEnv(make_config(robust, max_push, rough_max, push_interval, step_prob, step_max))
         env.reset(seed=seed + 1000 * rank)
         return Monitor(env)
 
@@ -94,6 +100,10 @@ def main() -> None:
     ap.add_argument("--max-push", type=float, default=0.35, help="m/s, training push size")
     ap.add_argument("--rough-max", type=float, default=0.02, help="m, max heightfield amplitude")
     ap.add_argument("--push-interval", type=float, nargs=2, default=[2.0, 4.0])
+    ap.add_argument(
+        "--step-prob", type=float, default=0.0, help="fraction of episodes with a sharp step"
+    )
+    ap.add_argument("--step-max", type=float, default=0.02, help="m, max training step height")
     ap.add_argument("--resume", default=None, help="run dir to continue (final.zip + vecnorm)")
     args = ap.parse_args()
 
@@ -102,7 +112,16 @@ def main() -> None:
     out = Path("runs") / args.name
     out.mkdir(parents=True, exist_ok=True)
     fns = [
-        _make_env(robust, i, args.seed, args.max_push, args.rough_max, tuple(args.push_interval))
+        _make_env(
+            robust,
+            i,
+            args.seed,
+            args.max_push,
+            args.rough_max,
+            tuple(args.push_interval),
+            args.step_prob,
+            args.step_max,
+        )
         for i in range(args.envs)
     ]
     raw: VecEnv = SubprocVecEnv(fns) if args.envs > 1 else DummyVecEnv(fns)
@@ -142,6 +161,8 @@ def main() -> None:
         "max_push": args.max_push,
         "rough_max": args.rough_max,
         "push_interval": args.push_interval,
+        "step_prob": args.step_prob,
+        "step_max": args.step_max,
         "start_timesteps": int(model.num_timesteps),
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=2))

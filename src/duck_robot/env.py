@@ -62,6 +62,11 @@ class EnvConfig:
     rough_prob: float = 0.5  # fraction of training episodes on rough ground (terrain='rough')
     step_height: float = 0.0  # m (terrain='step')
     step_distance: float = 0.25  # m
+    # training terrain mix (terrain='rough' + randomize): fraction of episodes with a sharp step
+    # instead of bumps; height ~ U(0.5 cm, step_max), up or down, at a random distance ahead
+    step_prob: float = 0.0
+    step_max: float = 0.02  # m
+    step_down_prob: float = 0.3  # of the step episodes: spawn on top of the box and step down
     max_steps: int = 1000  # 20 s
     residual_scale: float = 0.3  # rad
     obs_noise: bool = True
@@ -112,6 +117,8 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
         self.show_t0 = 0.0
         self.fallen = False
         self.cam_azimuth = 140.0
+        self.step_episode = False
+        self._spawn_dz = 0.0
 
     # ------------------------------------------------------------------ helpers
     def _randomize(self) -> None:
@@ -137,7 +144,28 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
 
     def _terrain(self) -> None:
         cfg, rng = self.cfg, self._rng
+        self.step_episode = False
+        self._spawn_dz = 0.0
         if cfg.terrain == "flat":
+            return
+        if (
+            cfg.terrain == "rough"
+            and cfg.randomize
+            and cfg.step_prob > 0
+            and rng.uniform() < cfg.step_prob
+        ):
+            # sharp-edged step episode (flat heightfield + box)
+            self.step_episode = True
+            h = rng.uniform(0.005, max(cfg.step_max, 0.005))
+            set_rough_terrain(self.model, rng, 0.0)
+            if rng.uniform() < cfg.step_down_prob:
+                # box spans [d - 2*half_len, d]: the duck starts on top and steps down at x = d
+                d = rng.uniform(0.15, 0.45)
+                half_len = float(self.model.geom_size[self.model.geom("step").id][0])
+                set_step(self.model, h, d - 2 * half_len)
+                self._spawn_dz = h
+            else:  # step up at x = d (and down again at the far end, 0.6 m later)
+                set_step(self.model, h, rng.uniform(0.15, 0.5))
             return
         if cfg.terrain == "rough":
             if cfg.randomize:
@@ -160,6 +188,12 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
             self.next_cmd_change = np.inf
             return
         rng = self._rng
+        if self.step_episode:  # forward-biased so the duck actually reaches the edge
+            self.cmd = np.array(
+                [rng.uniform(0.08, CMD_HIGH[0]), rng.uniform(-0.03, 0.03), rng.uniform(-0.2, 0.2)]
+            )
+            self.next_cmd_change = self.t + rng.uniform(2.0, 5.0)
+            return
         if rng.uniform() < 0.15:
             self.cmd = np.zeros(3)
         else:
@@ -285,7 +319,7 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
         q0 = self.default_q.copy()
         if self.cfg.randomize:
             q0[:N_LEG] += self._rng.normal(0, 0.02, N_LEG)
-        d.qpos[2] = SPAWN_Z
+        d.qpos[2] = SPAWN_Z + self._spawn_dz
         yaw = (
             self._rng.uniform(-np.pi, np.pi)
             if (self.cfg.random_yaw and self.cfg.terrain == "flat")
