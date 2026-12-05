@@ -254,6 +254,13 @@ shells collide with the floor). Nothing here has been tested on hardware.
   floor results (34 % vs 68-74 % falls on 2-3 cm bumps) but only brought pushes level with the
   nominal policy, and it lost the few 1 cm step crossings the intermediate checkpoint had. The
   released policy is the end of that fine-tune (chosen in advance, not picked by test score).
+* **More push training did not help further.** After the release candidate was evaluated I ran
+  two more 22-minute fine-tunes in parallel (3 envs each): A = same settings, B = pushes up to
+  0.8 m/s every 1-2.5 s. On a separate validation seed set (`scripts/select_finetune.py`,
+  25 episodes per push level and terrain, seeds 20000+i) the total falls were 85 (released
+  policy), 83 (A) and 82 (B) out of 200 episodes (`results/finetune_selection.json`). The
+  script's rule picks B, but a 3-fall difference is noise, so I kept the released policy
+  (already fully evaluated) and did not ship A or B.
 * **Blind random search did not find a get-up.** A 12-D random search over two whole-body
   keyframes (with a shaped uprightness score) never got the robot up on any training fall.
   Probing single joints showed that pitching the neck fully down props the face-down trunk

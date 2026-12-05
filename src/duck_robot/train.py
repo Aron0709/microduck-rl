@@ -23,7 +23,12 @@ from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecEnv,
 from duck_robot.env import DuckEnv, EnvConfig
 
 
-def make_config(robust: bool, max_push: float = 0.35, rough_max: float = 0.02) -> EnvConfig:
+def make_config(
+    robust: bool,
+    max_push: float = 0.35,
+    rough_max: float = 0.02,
+    push_interval: tuple[float, float] = (2.0, 4.0),
+) -> EnvConfig:
     if robust:
         return EnvConfig(
             terrain="rough",
@@ -32,13 +37,21 @@ def make_config(robust: bool, max_push: float = 0.35, rough_max: float = 0.02) -
             obs_noise=True,
             max_push=max_push,
             rough_max_height=rough_max,
+            push_interval=push_interval,
         )
     return EnvConfig(terrain="flat", randomize=False, pushes=False, obs_noise=False)
 
 
-def _make_env(robust: bool, rank: int, seed: int, max_push: float, rough_max: float):  # type: ignore[no-untyped-def]
+def _make_env(
+    robust: bool,
+    rank: int,
+    seed: int,
+    max_push: float,
+    rough_max: float,
+    push_interval: tuple[float, float],
+):  # type: ignore[no-untyped-def]
     def _init() -> Monitor:
-        env = DuckEnv(make_config(robust, max_push, rough_max))
+        env = DuckEnv(make_config(robust, max_push, rough_max, push_interval))
         env.reset(seed=seed + 1000 * rank)
         return Monitor(env)
 
@@ -80,6 +93,7 @@ def main() -> None:
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--max-push", type=float, default=0.35, help="m/s, training push size")
     ap.add_argument("--rough-max", type=float, default=0.02, help="m, max heightfield amplitude")
+    ap.add_argument("--push-interval", type=float, nargs=2, default=[2.0, 4.0])
     ap.add_argument("--resume", default=None, help="run dir to continue (final.zip + vecnorm)")
     args = ap.parse_args()
 
@@ -87,7 +101,10 @@ def main() -> None:
     robust = not args.no_dr
     out = Path("runs") / args.name
     out.mkdir(parents=True, exist_ok=True)
-    fns = [_make_env(robust, i, args.seed, args.max_push, args.rough_max) for i in range(args.envs)]
+    fns = [
+        _make_env(robust, i, args.seed, args.max_push, args.rough_max, tuple(args.push_interval))
+        for i in range(args.envs)
+    ]
     raw: VecEnv = SubprocVecEnv(fns) if args.envs > 1 else DummyVecEnv(fns)
     if args.resume:
         venv = VecNormalize.load(str(Path(args.resume) / "final_vecnorm.pkl"), raw)
@@ -124,6 +141,7 @@ def main() -> None:
         "resumed_from": args.resume,
         "max_push": args.max_push,
         "rough_max": args.rough_max,
+        "push_interval": args.push_interval,
         "start_timesteps": int(model.num_timesteps),
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
