@@ -1,0 +1,22 @@
+{
+  "0.55": {
+    "trunk_height_m": 0.035,
+    "tilt_deg": 79.9
+  },
+  "1.0": {
+    "trunk_height_m": 0.041,
+    "tilt_deg": 80.4
+  },
+  "2.0": {
+    "trunk_height_m": 0.1147,
+    "tilt_deg": 10.0
+  },
+  "3.0": {
+    "trunk_height_m": 0.1154,
+    "tilt_deg": 5.5
+  },
+  "4.0": {
+    "trunk_height_m": 0.1156,
+    "tilt_deg": 4.6
+  }
+}

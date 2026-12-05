@@ -1,0 +1,1 @@
+{"name": "nominal", "robust": false, "timesteps": 5000000, "note": "checkpoint at 5.0M steps; run stopped there (flat floor, nominal physics, no pushes, no obs noise)"}

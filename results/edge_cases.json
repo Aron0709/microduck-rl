@@ -1,0 +1,753 @@
+{
+  "_meta": {
+    "episodes": 50,
+    "seed": 10000
+  },
+  "open_loop": {
+    "push": {
+      "0.0": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.4478484269145978,
+        "mean_w_err": 0.8433432163315747,
+        "mean_h_err": 0.021444973492402254,
+        "impulse_Ns": 0.0,
+        "falls_lateral": 25,
+        "falls_sagittal": 25
+      },
+      "0.2": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.4478484269145978,
+        "mean_w_err": 0.8433432163315747,
+        "mean_h_err": 0.021444973492402254,
+        "impulse_Ns": 0.164,
+        "falls_lateral": 25,
+        "falls_sagittal": 25
+      },
+      "0.4": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.4478484269145978,
+        "mean_w_err": 0.8433432163315747,
+        "mean_h_err": 0.021444973492402254,
+        "impulse_Ns": 0.328,
+        "falls_lateral": 25,
+        "falls_sagittal": 25
+      },
+      "0.6": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.4478484269145978,
+        "mean_w_err": 0.8433432163315747,
+        "mean_h_err": 0.021444973492402254,
+        "impulse_Ns": 0.492,
+        "falls_lateral": 25,
+        "falls_sagittal": 25
+      },
+      "0.8": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.4478484269145978,
+        "mean_w_err": 0.8433432163315747,
+        "mean_h_err": 0.021444973492402254,
+        "impulse_Ns": 0.657,
+        "falls_lateral": 25,
+        "falls_sagittal": 25
+      }
+    },
+    "push_dr": {
+      "episodes": 50,
+      "falls": 50,
+      "fall_rate": 1.0,
+      "mean_v_err": 0.4343167658241166,
+      "mean_w_err": 1.6472694609951728,
+      "mean_h_err": 0.01670578140154171
+    },
+    "tracking": {
+      "episodes": 50,
+      "falls": 50,
+      "fall_rate": 1.0,
+      "mean_v_err": 0.44793579940907063,
+      "mean_w_err": 1.6929634649082672,
+      "mean_h_err": 0.023209595891762823
+    },
+    "tracking_dr": {
+      "episodes": 50,
+      "falls": 50,
+      "fall_rate": 1.0,
+      "mean_v_err": 0.4470707439737197,
+      "mean_w_err": 1.8148473642929832,
+      "mean_h_err": 0.021586325839133474
+    },
+    "rough": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.40072324186223857,
+        "mean_w_err": 1.682184563961811,
+        "mean_h_err": 0.026055111952965098
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.4006107732294017,
+        "mean_w_err": 1.6810759807803073,
+        "mean_h_err": 0.026057524586120668
+      },
+      "0.030": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.4005170176135002,
+        "mean_w_err": 1.682346864320082,
+        "mean_h_err": 0.02606193931431906
+      }
+    },
+    "step": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.6072653741472712,
+        "mean_w_err": 3.923957634504451,
+        "mean_h_err": 0.016607146942340553,
+        "crossed": 0,
+        "mean_x": -0.09985682613277062
+      },
+      "0.015": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.6072653741472712,
+        "mean_w_err": 3.923957634504451,
+        "mean_h_err": 0.016607146942340553,
+        "crossed": 0,
+        "mean_x": -0.09985682613277062
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.6072653741472712,
+        "mean_w_err": 3.923957634504451,
+        "mean_h_err": 0.016607146942340553,
+        "crossed": 0,
+        "mean_x": -0.09985682613277062
+      }
+    }
+  },
+  "nominal": {
+    "push": {
+      "0.0": {
+        "episodes": 50,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "mean_v_err": 0.05162052213949378,
+        "mean_w_err": 0.21782858760977053,
+        "mean_h_err": 0.0285937756626335,
+        "impulse_Ns": 0.0,
+        "falls_lateral": 0,
+        "falls_sagittal": 0
+      },
+      "0.2": {
+        "episodes": 50,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "mean_v_err": 0.054149215478690386,
+        "mean_w_err": 0.22934262338452666,
+        "mean_h_err": 0.029203023473790918,
+        "impulse_Ns": 0.164,
+        "falls_lateral": 0,
+        "falls_sagittal": 0
+      },
+      "0.4": {
+        "episodes": 50,
+        "falls": 37,
+        "fall_rate": 0.74,
+        "mean_v_err": 0.1199145951846386,
+        "mean_w_err": 0.38027691783186357,
+        "mean_h_err": 0.052580531548914226,
+        "impulse_Ns": 0.328,
+        "falls_lateral": 12,
+        "falls_sagittal": 25
+      },
+      "0.6": {
+        "episodes": 50,
+        "falls": 37,
+        "fall_rate": 0.74,
+        "mean_v_err": 0.12348845836933299,
+        "mean_w_err": 0.3637851071725167,
+        "mean_h_err": 0.04800888465288355,
+        "impulse_Ns": 0.492,
+        "falls_lateral": 12,
+        "falls_sagittal": 25
+      },
+      "0.8": {
+        "episodes": 50,
+        "falls": 46,
+        "fall_rate": 0.92,
+        "mean_v_err": 0.13773031916959855,
+        "mean_w_err": 0.46182033687759927,
+        "mean_h_err": 0.0495078121667546,
+        "impulse_Ns": 0.657,
+        "falls_lateral": 21,
+        "falls_sagittal": 25
+      }
+    },
+    "push_dr": {
+      "episodes": 50,
+      "falls": 41,
+      "fall_rate": 0.82,
+      "mean_v_err": 0.13349421855758833,
+      "mean_w_err": 0.6146801735350826,
+      "mean_h_err": 0.057613417715394105
+    },
+    "tracking": {
+      "episodes": 50,
+      "falls": 3,
+      "fall_rate": 0.06,
+      "mean_v_err": 0.06655268113822096,
+      "mean_w_err": 0.3216415378503298,
+      "mean_h_err": 0.056853324483399165
+    },
+    "tracking_dr": {
+      "episodes": 50,
+      "falls": 8,
+      "fall_rate": 0.16,
+      "mean_v_err": 0.09361312042935875,
+      "mean_w_err": 0.5060005662052514,
+      "mean_h_err": 0.06531485223237317
+    },
+    "rough": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 19,
+        "fall_rate": 0.38,
+        "mean_v_err": 0.08552049601630268,
+        "mean_w_err": 0.3633772020286458,
+        "mean_h_err": 0.0614842855291051
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 35,
+        "fall_rate": 0.7,
+        "mean_v_err": 0.11691700535903506,
+        "mean_w_err": 0.43028442515550674,
+        "mean_h_err": 0.06850527763820688
+      },
+      "0.030": {
+        "episodes": 50,
+        "falls": 39,
+        "fall_rate": 0.78,
+        "mean_v_err": 0.12985517215308762,
+        "mean_w_err": 0.45457763916479976,
+        "mean_h_err": 0.07131767612114462
+      }
+    },
+    "step": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.14492879888931678,
+        "mean_w_err": 0.4136112628953413,
+        "mean_h_err": 0.057099323788581506,
+        "crossed": 0,
+        "mean_x": 0.08813103328501654
+      },
+      "0.015": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.13617885862581025,
+        "mean_w_err": 0.44492576775566606,
+        "mean_h_err": 0.055753565989105684,
+        "crossed": 0,
+        "mean_x": 0.10628464161559309
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.13917443468505375,
+        "mean_w_err": 0.527450172256559,
+        "mean_h_err": 0.057448816040025254,
+        "crossed": 0,
+        "mean_x": 0.10280977766703417
+      }
+    },
+    "getup": {
+      "episodes": 50,
+      "fell_after_push": 50,
+      "getup_success": 50,
+      "getup_then_walk_3s": 50,
+      "prone_falls_success": [
+        19,
+        19
+      ],
+      "supine_falls_success": [
+        31,
+        31
+      ]
+    }
+  },
+  "robust_1M": {
+    "push": {
+      "0.0": {
+        "episodes": 50,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "mean_v_err": 0.12450912978311536,
+        "mean_w_err": 0.44886210511711133,
+        "mean_h_err": 0.03720382479692391,
+        "impulse_Ns": 0.0,
+        "falls_lateral": 0,
+        "falls_sagittal": 0
+      },
+      "0.2": {
+        "episodes": 50,
+        "falls": 12,
+        "fall_rate": 0.24,
+        "mean_v_err": 0.13469069071974274,
+        "mean_w_err": 0.513777639113563,
+        "mean_h_err": 0.03874970172541162,
+        "impulse_Ns": 0.164,
+        "falls_lateral": 0,
+        "falls_sagittal": 12
+      },
+      "0.4": {
+        "episodes": 50,
+        "falls": 37,
+        "fall_rate": 0.74,
+        "mean_v_err": 0.16579436159427371,
+        "mean_w_err": 0.5596496977897563,
+        "mean_h_err": 0.039857025440134246,
+        "impulse_Ns": 0.328,
+        "falls_lateral": 12,
+        "falls_sagittal": 25
+      },
+      "0.6": {
+        "episodes": 50,
+        "falls": 37,
+        "fall_rate": 0.74,
+        "mean_v_err": 0.1768376331800484,
+        "mean_w_err": 0.606100498948796,
+        "mean_h_err": 0.03958172520163547,
+        "impulse_Ns": 0.492,
+        "falls_lateral": 12,
+        "falls_sagittal": 25
+      },
+      "0.8": {
+        "episodes": 50,
+        "falls": 47,
+        "fall_rate": 0.94,
+        "mean_v_err": 0.18877879450244017,
+        "mean_w_err": 0.7292572378698003,
+        "mean_h_err": 0.04028172721327003,
+        "impulse_Ns": 0.657,
+        "falls_lateral": 22,
+        "falls_sagittal": 25
+      }
+    },
+    "push_dr": {
+      "episodes": 50,
+      "falls": 46,
+      "fall_rate": 0.92,
+      "mean_v_err": 0.17417550326664977,
+      "mean_w_err": 0.6883858689455231,
+      "mean_h_err": 0.04249642245470401
+    },
+    "tracking": {
+      "episodes": 50,
+      "falls": 12,
+      "fall_rate": 0.24,
+      "mean_v_err": 0.12995466874639647,
+      "mean_w_err": 0.6835935310002654,
+      "mean_h_err": 0.0591220605899695
+    },
+    "tracking_dr": {
+      "episodes": 50,
+      "falls": 25,
+      "fall_rate": 0.5,
+      "mean_v_err": 0.15940731635312833,
+      "mean_w_err": 0.8733865032772702,
+      "mean_h_err": 0.058550282864539734
+    },
+    "rough": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 38,
+        "fall_rate": 0.76,
+        "mean_v_err": 0.15062837903336954,
+        "mean_w_err": 0.7036695604687879,
+        "mean_h_err": 0.06023474014180902
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 46,
+        "fall_rate": 0.92,
+        "mean_v_err": 0.1609255045302948,
+        "mean_w_err": 0.7370672782646835,
+        "mean_h_err": 0.05975228054085355
+      },
+      "0.030": {
+        "episodes": 50,
+        "falls": 49,
+        "fall_rate": 0.98,
+        "mean_v_err": 0.16633603666170962,
+        "mean_w_err": 0.7518187155874446,
+        "mean_h_err": 0.05935852788371571
+      }
+    },
+    "step": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.182533310274157,
+        "mean_w_err": 0.657562191121744,
+        "mean_h_err": 0.043207051874375235,
+        "crossed": 0,
+        "mean_x": 0.12185474452844954
+      },
+      "0.015": {
+        "episodes": 50,
+        "falls": 49,
+        "fall_rate": 0.98,
+        "mean_v_err": 0.18342776110114906,
+        "mean_w_err": 0.6989963835572514,
+        "mean_h_err": 0.04262199818615682,
+        "crossed": 0,
+        "mean_x": 0.13416552852265945
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 47,
+        "fall_rate": 0.94,
+        "mean_v_err": 0.1817301774658223,
+        "mean_w_err": 0.7651949223014748,
+        "mean_h_err": 0.04221734147787995,
+        "crossed": 0,
+        "mean_x": 0.12862187980853526
+      }
+    }
+  },
+  "robust_stage2": {
+    "push": {
+      "0.0": {
+        "episodes": 50,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "mean_v_err": 0.0521567604628388,
+        "mean_w_err": 0.38794722461544096,
+        "mean_h_err": 0.04292648227135005,
+        "impulse_Ns": 0.0,
+        "falls_lateral": 0,
+        "falls_sagittal": 0
+      },
+      "0.2": {
+        "episodes": 50,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "mean_v_err": 0.05469210399231247,
+        "mean_w_err": 0.3996033207380896,
+        "mean_h_err": 0.04318123583986035,
+        "impulse_Ns": 0.164,
+        "falls_lateral": 0,
+        "falls_sagittal": 0
+      },
+      "0.4": {
+        "episodes": 50,
+        "falls": 26,
+        "fall_rate": 0.52,
+        "mean_v_err": 0.1076309712119445,
+        "mean_w_err": 0.508943472089269,
+        "mean_h_err": 0.051533118269000575,
+        "impulse_Ns": 0.328,
+        "falls_lateral": 1,
+        "falls_sagittal": 25
+      },
+      "0.6": {
+        "episodes": 50,
+        "falls": 44,
+        "fall_rate": 0.88,
+        "mean_v_err": 0.12353285682105598,
+        "mean_w_err": 0.6233831594445352,
+        "mean_h_err": 0.05362323048206382,
+        "impulse_Ns": 0.492,
+        "falls_lateral": 19,
+        "falls_sagittal": 25
+      },
+      "0.8": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.1380917772773525,
+        "mean_w_err": 0.5859066056420954,
+        "mean_h_err": 0.054462760517977694,
+        "impulse_Ns": 0.657,
+        "falls_lateral": 25,
+        "falls_sagittal": 25
+      }
+    },
+    "push_dr": {
+      "episodes": 50,
+      "falls": 35,
+      "fall_rate": 0.7,
+      "mean_v_err": 0.11557542525827719,
+      "mean_w_err": 0.654704554082695,
+      "mean_h_err": 0.05106730490596959
+    },
+    "tracking": {
+      "episodes": 50,
+      "falls": 4,
+      "fall_rate": 0.08,
+      "mean_v_err": 0.0698099551519322,
+      "mean_w_err": 0.5234669102748682,
+      "mean_h_err": 0.06264819726468125
+    },
+    "tracking_dr": {
+      "episodes": 50,
+      "falls": 8,
+      "fall_rate": 0.16,
+      "mean_v_err": 0.08460988076133337,
+      "mean_w_err": 0.5891870875030751,
+      "mean_h_err": 0.06717432438230844
+    },
+    "rough": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 9,
+        "fall_rate": 0.18,
+        "mean_v_err": 0.08767596252356234,
+        "mean_w_err": 0.5270446568520195,
+        "mean_h_err": 0.06794937349297551
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 34,
+        "fall_rate": 0.68,
+        "mean_v_err": 0.12349351771858177,
+        "mean_w_err": 0.5792927007554409,
+        "mean_h_err": 0.07245360560331396
+      },
+      "0.030": {
+        "episodes": 50,
+        "falls": 37,
+        "fall_rate": 0.74,
+        "mean_v_err": 0.1311105414468333,
+        "mean_w_err": 0.5913799502835162,
+        "mean_h_err": 0.07266595968252564
+      }
+    },
+    "step": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 38,
+        "fall_rate": 0.76,
+        "mean_v_err": 0.11343998209321075,
+        "mean_w_err": 0.5126955226399595,
+        "mean_h_err": 0.05294404961803471,
+        "crossed": 12,
+        "mean_x": 0.49700300372012035
+      },
+      "0.015": {
+        "episodes": 50,
+        "falls": 49,
+        "fall_rate": 0.98,
+        "mean_v_err": 0.1396530877744875,
+        "mean_w_err": 0.6753276144419939,
+        "mean_h_err": 0.05842769859176866,
+        "crossed": 0,
+        "mean_x": 0.11817687102068924
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.12435565275515,
+        "mean_w_err": 0.7288373446102832,
+        "mean_h_err": 0.05778706141847481,
+        "crossed": 0,
+        "mean_x": 0.17742007957508676
+      }
+    },
+    "getup": {
+      "episodes": 50,
+      "fell_after_push": 50,
+      "getup_success": 50,
+      "getup_then_walk_3s": 50,
+      "prone_falls_success": [
+        19,
+        19
+      ],
+      "supine_falls_success": [
+        31,
+        31
+      ]
+    }
+  },
+  "robust": {
+    "push": {
+      "0.0": {
+        "episodes": 50,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "mean_v_err": 0.04883609400358929,
+        "mean_w_err": 0.24394195828432286,
+        "mean_h_err": 0.07328149277512558,
+        "impulse_Ns": 0.0,
+        "falls_lateral": 0,
+        "falls_sagittal": 0
+      },
+      "0.2": {
+        "episodes": 50,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "mean_v_err": 0.0528284861354277,
+        "mean_w_err": 0.25833926416009395,
+        "mean_h_err": 0.07356697381535425,
+        "impulse_Ns": 0.164,
+        "falls_lateral": 0,
+        "falls_sagittal": 0
+      },
+      "0.4": {
+        "episodes": 50,
+        "falls": 34,
+        "fall_rate": 0.68,
+        "mean_v_err": 0.12001299201234567,
+        "mean_w_err": 0.48554690563685626,
+        "mean_h_err": 0.08495343526095928,
+        "impulse_Ns": 0.328,
+        "falls_lateral": 9,
+        "falls_sagittal": 25
+      },
+      "0.6": {
+        "episodes": 50,
+        "falls": 37,
+        "fall_rate": 0.74,
+        "mean_v_err": 0.11080608231433377,
+        "mean_w_err": 0.3746548534271479,
+        "mean_h_err": 0.08312260918664903,
+        "impulse_Ns": 0.492,
+        "falls_lateral": 12,
+        "falls_sagittal": 25
+      },
+      "0.8": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.13161703692480534,
+        "mean_w_err": 0.39465791422330265,
+        "mean_h_err": 0.08425397291607965,
+        "impulse_Ns": 0.657,
+        "falls_lateral": 25,
+        "falls_sagittal": 25
+      }
+    },
+    "push_dr": {
+      "episodes": 50,
+      "falls": 33,
+      "fall_rate": 0.66,
+      "mean_v_err": 0.11846892973090718,
+      "mean_w_err": 0.5932291319844561,
+      "mean_h_err": 0.08258850903245606
+    },
+    "getup": {
+      "episodes": 50,
+      "fell_after_push": 50,
+      "getup_success": 50,
+      "getup_then_walk_3s": 50,
+      "prone_falls_success": [
+        19,
+        19
+      ],
+      "supine_falls_success": [
+        31,
+        31
+      ]
+    },
+    "tracking": {
+      "episodes": 50,
+      "falls": 1,
+      "fall_rate": 0.02,
+      "mean_v_err": 0.06738756346638103,
+      "mean_w_err": 0.45012699472215084,
+      "mean_h_err": 0.08840599912408578
+    },
+    "tracking_dr": {
+      "episodes": 50,
+      "falls": 2,
+      "fall_rate": 0.04,
+      "mean_v_err": 0.07614484342053968,
+      "mean_w_err": 0.526705736895588,
+      "mean_h_err": 0.09161913608414884
+    },
+    "rough": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 3,
+        "fall_rate": 0.06,
+        "mean_v_err": 0.07730933913085061,
+        "mean_w_err": 0.4819663245144139,
+        "mean_h_err": 0.08875617932560675
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 17,
+        "fall_rate": 0.34,
+        "mean_v_err": 0.11542854897999055,
+        "mean_w_err": 0.5352355096295817,
+        "mean_h_err": 0.0897195815438466
+      },
+      "0.030": {
+        "episodes": 50,
+        "falls": 17,
+        "fall_rate": 0.34,
+        "mean_v_err": 0.12036740476617766,
+        "mean_w_err": 0.5483756461999242,
+        "mean_h_err": 0.08961901583418795
+      }
+    },
+    "step": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 49,
+        "fall_rate": 0.98,
+        "mean_v_err": 0.1749215641085234,
+        "mean_w_err": 0.5329196589650759,
+        "mean_h_err": 0.10007480607692734,
+        "crossed": 1,
+        "mean_x": 0.08316347813635257
+      },
+      "0.015": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.17184483356382396,
+        "mean_w_err": 0.7896517815576317,
+        "mean_h_err": 0.09801290722950778,
+        "crossed": 0,
+        "mean_x": 0.12349439716026936
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 50,
+        "fall_rate": 1.0,
+        "mean_v_err": 0.13737188744409493,
+        "mean_w_err": 1.0219268148460814,
+        "mean_h_err": 0.09721861268246712,
+        "crossed": 0,
+        "mean_x": 0.21218057603757556
+      }
+    }
+  }
+}
