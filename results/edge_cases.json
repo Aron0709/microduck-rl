@@ -890,5 +890,146 @@
       "mean_w_err": 0.45773378572051304,
       "mean_h_err": 0.07526428082315834
     }
+  },
+  "robust_clearance": {
+    "push": {
+      "0.0": {
+        "episodes": 50,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "mean_v_err": 0.05859287122753712,
+        "mean_w_err": 0.5200199491281152,
+        "mean_h_err": 0.03861836698747142,
+        "impulse_Ns": 0.0,
+        "falls_lateral": 0,
+        "falls_sagittal": 0
+      },
+      "0.2": {
+        "episodes": 50,
+        "falls": 0,
+        "fall_rate": 0.0,
+        "mean_v_err": 0.06284694855300506,
+        "mean_w_err": 0.5173461359080075,
+        "mean_h_err": 0.04106294817676974,
+        "impulse_Ns": 0.164,
+        "falls_lateral": 0,
+        "falls_sagittal": 0
+      },
+      "0.4": {
+        "episodes": 50,
+        "falls": 31,
+        "fall_rate": 0.62,
+        "mean_v_err": 0.11300631487233873,
+        "mean_w_err": 0.679438896341259,
+        "mean_h_err": 0.05651971214066852,
+        "impulse_Ns": 0.328,
+        "falls_lateral": 9,
+        "falls_sagittal": 22
+      },
+      "0.6": {
+        "episodes": 50,
+        "falls": 37,
+        "fall_rate": 0.74,
+        "mean_v_err": 0.11975486155153496,
+        "mean_w_err": 0.5780050469579894,
+        "mean_h_err": 0.05060454047019128,
+        "impulse_Ns": 0.492,
+        "falls_lateral": 12,
+        "falls_sagittal": 25
+      },
+      "0.8": {
+        "episodes": 50,
+        "falls": 37,
+        "fall_rate": 0.74,
+        "mean_v_err": 0.12095167815380839,
+        "mean_w_err": 0.5726207967836343,
+        "mean_h_err": 0.04907866505321674,
+        "impulse_Ns": 0.657,
+        "falls_lateral": 12,
+        "falls_sagittal": 25
+      }
+    },
+    "push_dr": {
+      "episodes": 50,
+      "falls": 34,
+      "fall_rate": 0.68,
+      "mean_v_err": 0.12536759227910715,
+      "mean_w_err": 0.7843421497318342,
+      "mean_h_err": 0.06314660573142482
+    },
+    "tracking": {
+      "episodes": 50,
+      "falls": 1,
+      "fall_rate": 0.02,
+      "mean_v_err": 0.0729066997039576,
+      "mean_w_err": 0.5595064932738454,
+      "mean_h_err": 0.07610788492877946
+    },
+    "tracking_dr": {
+      "episodes": 50,
+      "falls": 3,
+      "fall_rate": 0.06,
+      "mean_v_err": 0.08297601095227199,
+      "mean_w_err": 0.6562180340230962,
+      "mean_h_err": 0.08185590516527456
+    },
+    "rough": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 5,
+        "fall_rate": 0.1,
+        "mean_v_err": 0.08980260278601784,
+        "mean_w_err": 0.6356725082812281,
+        "mean_h_err": 0.07797256773467269
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 11,
+        "fall_rate": 0.22,
+        "mean_v_err": 0.11321786716515915,
+        "mean_w_err": 0.6747325812234269,
+        "mean_h_err": 0.07978213528376946
+      },
+      "0.030": {
+        "episodes": 50,
+        "falls": 14,
+        "fall_rate": 0.28,
+        "mean_v_err": 0.12451240397368497,
+        "mean_w_err": 0.6821832895307272,
+        "mean_h_err": 0.08061225247407831
+      }
+    },
+    "step": {
+      "0.010": {
+        "episodes": 50,
+        "falls": 42,
+        "fall_rate": 0.84,
+        "mean_v_err": 0.1599828138351276,
+        "mean_w_err": 0.7976949240156423,
+        "mean_h_err": 0.06964361048348239,
+        "crossed": 8,
+        "mean_x": 0.2239451865218551
+      },
+      "0.015": {
+        "episodes": 50,
+        "falls": 49,
+        "fall_rate": 0.98,
+        "mean_v_err": 0.16263550137205723,
+        "mean_w_err": 0.8716654151951996,
+        "mean_h_err": 0.07073430492115841,
+        "crossed": 0,
+        "mean_x": 0.08619089486318257
+      },
+      "0.020": {
+        "episodes": 50,
+        "falls": 49,
+        "fall_rate": 0.98,
+        "mean_v_err": 0.14038640690200832,
+        "mean_w_err": 1.0024307494831226,
+        "mean_h_err": 0.06963084282551978,
+        "crossed": 0,
+        "mean_x": 0.16116309832231274
+      }
+    }
   }
 }

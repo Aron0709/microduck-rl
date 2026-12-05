@@ -30,6 +30,8 @@ def make_config(
     push_interval: tuple[float, float] = (2.0, 4.0),
     step_prob: float = 0.0,
     step_max: float = 0.02,
+    foot_clearance: float = 0.0,
+    foot_drag: float = 0.0,
 ) -> EnvConfig:
     if robust:
         return EnvConfig(
@@ -42,6 +44,8 @@ def make_config(
             push_interval=push_interval,
             step_prob=step_prob,
             step_max=step_max,
+            foot_clearance=foot_clearance,
+            foot_drag=foot_drag,
         )
     return EnvConfig(terrain="flat", randomize=False, pushes=False, obs_noise=False)
 
@@ -55,9 +59,21 @@ def _make_env(
     push_interval: tuple[float, float],
     step_prob: float = 0.0,
     step_max: float = 0.02,
+    foot_clearance: float = 0.0,
+    foot_drag: float = 0.0,
 ):  # type: ignore[no-untyped-def]
     def _init() -> Monitor:
-        env = DuckEnv(make_config(robust, max_push, rough_max, push_interval, step_prob, step_max))
+        cfg = make_config(
+            robust,
+            max_push,
+            rough_max,
+            push_interval,
+            step_prob,
+            step_max,
+            foot_clearance,
+            foot_drag,
+        )
+        env = DuckEnv(cfg)
         env.reset(seed=seed + 1000 * rank)
         return Monitor(env)
 
@@ -104,6 +120,15 @@ def main() -> None:
         "--step-prob", type=float, default=0.0, help="fraction of episodes with a sharp step"
     )
     ap.add_argument("--step-max", type=float, default=0.02, help="m, max training step height")
+    ap.add_argument(
+        "--foot-clearance",
+        type=float,
+        default=0.0,
+        help="weight of the swing-foot clearance reward",
+    )
+    ap.add_argument(
+        "--foot-drag", type=float, default=0.0, help="weight of the stance-foot drag penalty"
+    )
     ap.add_argument("--resume", default=None, help="run dir to continue (final.zip + vecnorm)")
     args = ap.parse_args()
 
@@ -121,6 +146,8 @@ def main() -> None:
             tuple(args.push_interval),
             args.step_prob,
             args.step_max,
+            args.foot_clearance,
+            args.foot_drag,
         )
         for i in range(args.envs)
     ]
@@ -163,6 +190,8 @@ def main() -> None:
         "push_interval": args.push_interval,
         "step_prob": args.step_prob,
         "step_max": args.step_max,
+        "foot_clearance": args.foot_clearance,
+        "foot_drag": args.foot_drag,
         "start_timesteps": int(model.num_timesteps),
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=2))

@@ -26,6 +26,7 @@ from duck_robot.gait import (
     show_motion,
 )
 from duck_robot.model import (
+    FEET_SITES,
     HOME_Q,
     JOINT_NAMES,
     N_HEAD,
@@ -43,6 +44,8 @@ SPAWN_Z = 0.122
 FALL_HEIGHT = 0.07
 CMD_LOW = np.array([-0.15, -0.1, -0.8])
 CMD_HIGH = np.array([0.25, 0.1, 0.8])
+FOOT_REST_Z = 0.0  # m, foot-site (sole) height above the ground with the foot flat (stance)
+FOOT_CONTACT_Z = 0.005  # m, clearance below which a stance foot counts as touching the ground
 OBS_DIM = 3 + 3 + N_POLICY * 3 + 3 + N_HEAD + 2
 
 
@@ -74,6 +77,12 @@ class EnvConfig:
     fixed_command: tuple[float, float, float] | None = None
     fixed_show: str | None = None
     random_yaw: bool = True
+    # optional shaping (training only, 0 = off): reward swing-foot clearance above the ground
+    # under the foot, saturating at clearance_target, weighted by the reference swing lift
+    foot_clearance: float = 0.0
+    clearance_target: float = 0.03  # m
+    # optional penalty on horizontal foot velocity of a stance foot that touches the ground
+    foot_drag: float = 0.0
 
 
 class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
@@ -119,6 +128,8 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
         self.cam_azimuth = 140.0
         self.step_episode = False
         self._spawn_dz = 0.0
+        self.foot_sids = [self.model.site(n).id for n in FEET_SITES]
+        self._prev_feet = np.zeros((2, 3))
 
     # ------------------------------------------------------------------ helpers
     def _randomize(self) -> None:
@@ -276,11 +287,11 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
     def reference(self) -> np.ndarray:
         return self.gait.reference(self.phase, self.cmd)
 
-    def ground_height(self) -> float:
-        """Ground height under the trunk (0 on flat ground)."""
+    def ground_height(self, xy: np.ndarray | None = None) -> float:
+        """Ground height under the trunk, or under the world point ``xy`` (0 on flat ground)."""
         if self.cfg.terrain == "flat":
             return 0.0
-        x, y = self.data.qpos[0], self.data.qpos[1]
+        x, y = (self.data.qpos[0], self.data.qpos[1]) if xy is None else (xy[0], xy[1])
         m = self.model
         hid = m.hfield("terrain").id
         sx, sy, sz, _ = m.hfield_size[hid]
@@ -294,6 +305,32 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
         if abs(x - px) < hx and abs(y - py) < hy:
             h = max(h, pz + hz)
         return h
+
+    def feet_pos(self) -> np.ndarray:
+        return np.array([self.data.site_xpos[i] for i in self.foot_sids])
+
+    @staticmethod
+    def swing_lift(phase: float) -> np.ndarray:
+        """Reference lift profile (0..1) per foot: left swings in [0, 0.5), right in [0.5, 1)."""
+        out = np.zeros(2)
+        for leg, offset in ((0, 0.0), (1, 0.5)):
+            s = (phase - offset) % 1.0
+            if s < 0.5:
+                out[leg] = np.sin(np.pi * s / 0.5)
+        return out
+
+    def foot_terms(self, phase: float) -> tuple[float, float]:
+        """(clearance reward in [0, 1], drag penalty) for the gait ``phase`` of this step."""
+        feet = self.feet_pos()
+        clear = np.array([f[2] - self.ground_height(f) - FOOT_REST_Z for f in feet])
+        lift = self.swing_lift(phase)
+        r = np.clip(clear, 0.0, self.cfg.clearance_target) / self.cfg.clearance_target
+        r_clear = float(np.sum(lift * r) / max(np.sum(lift), 1e-6)) if lift.sum() > 0 else 0.0
+        v = (feet[:, :2] - self._prev_feet[:, :2]) / CTRL_DT
+        touching = (lift == 0.0) & (clear < FOOT_CONTACT_Z)
+        p_drag = float(np.sum(touching * np.sum(v**2, axis=1)) / 0.01)
+        self._prev_feet = feet
+        return r_clear, p_drag
 
     def yaw_rot(self) -> np.ndarray:
         rot = self.data.xmat[self.trunk_id].reshape(3, 3)
@@ -330,6 +367,7 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
         mujoco.mj_forward(self.model, d)
         self.target = q0.copy()
         self.servo.reset(self.target)
+        self._prev_feet = self.feet_pos()
         self._sample_command()
         self._sample_head()
         self._update_head()
@@ -354,6 +392,7 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
             self.next_push = self.t + self._rng.uniform(lo, hi)
 
         q_ref = self.reference()
+        ref_phase = self.phase
         target = np.empty(len(JOINT_NAMES))
         target[:N_LEG] = q_ref + cfg.residual_scale * a[:N_LEG]
         head_ref = self.default_q[N_LEG:N_POLICY] + self.head_cmd
@@ -395,6 +434,9 @@ class DuckEnv(gym.Env[np.ndarray, np.ndarray]):
             * CTRL_DT
             * 10
         )
+        if cfg.foot_clearance > 0 or cfg.foot_drag > 0:
+            r_clear, p_drag = self.foot_terms(ref_phase)
+            reward += (cfg.foot_clearance * r_clear - cfg.foot_drag * p_drag) * CTRL_DT * 10
         self.prev_action = a
 
         height = d.qpos[2] - self.ground_height()

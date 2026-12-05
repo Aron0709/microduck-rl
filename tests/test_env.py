@@ -61,3 +61,44 @@ def test_step_terrain_mix() -> None:
     env.reset(seed=0)
     assert not env.step_episode
     assert env.model.geom_pos[gid][2] < 0
+
+
+def test_swing_lift_profile() -> None:
+    lift = DuckEnv.swing_lift(0.25)  # left foot at mid-swing, right foot in stance
+    np.testing.assert_allclose(lift, [1.0, 0.0])
+    np.testing.assert_allclose(DuckEnv.swing_lift(0.75), [0.0, 1.0])
+
+
+@requires_model
+def test_foot_clearance_term() -> None:
+    def make(clear: float) -> DuckEnv:
+        return DuckEnv(
+            EnvConfig(
+                terrain="rough",
+                randomize=False,
+                pushes=False,
+                obs_noise=False,
+                rough_max_height=0.0,
+                fixed_command=(0.1, 0.0, 0.0),
+                foot_clearance=clear,
+            )
+        )
+
+    off, on = make(0.0), make(1.0)
+    off.reset(seed=0)
+    on.reset(seed=0)
+    # default off: the reward is unchanged; on: never lower (the term is a bonus in [0, 1])
+    r_off = [off.step(np.zeros(14))[1] for _ in range(30)]
+    r_on = [on.step(np.zeros(14))[1] for _ in range(30)]
+    assert all(b >= a - 1e-9 for a, b in zip(r_off, r_on, strict=True))
+    # a foot lifted 5 cm above its rest height during its swing saturates the reward
+    on.reset(seed=0)
+    on.data.site_xpos[on.foot_sids[0]][2] += 0.05
+    r_clear, p_drag = on.foot_terms(0.25)
+    assert r_clear == 1.0 and p_drag == 0.0
+    # a stance foot sliding 2 cm in one control step is penalised
+    on.reset(seed=0)
+    on._prev_feet = on.feet_pos()
+    on._prev_feet[1, 0] -= 0.02
+    _, p_drag = on.foot_terms(0.25)
+    assert p_drag > 0.0
